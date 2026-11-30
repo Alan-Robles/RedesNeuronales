@@ -1,4 +1,4 @@
-# RedesNeuronales — Reto SEMEX (TC2035)
+# RedesNeuronales - Reto SEMEX (TC2035)
 
 Predicción de splits (tiempos de verde) para una intersección semaforizada con una red neuronal MLP.
 Etiquetas de referencia construidas con el método de Webster a partir de conteos reales de SEMEX.

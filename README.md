@@ -32,3 +32,11 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt ipykernel
 |---|---|---|
 | E1 | `notebooks/E1_definicion_y_dataset.ipynb` | Escenario, validación de datos, etiquetas Webster, aumento, partición |
 | E2 | `notebooks/E2_modelo_base_y_mlp.ipynb` | Modelos base, primera MLP, validación cruzada por periodo |
+| E3 | `notebooks/E3_experimentacion.ipynb` | Representación de entrada, arquitectura, regularización, aumento, ensamble, K-means |
+| E4 | `notebooks/E4_solucion_final.ipynb` | Evaluación final en la tarde, restricciones, demo con el modelo guardado |
+
+## Resultado final
+
+En la tarde (periodo nunca visto), el ensamble de 5 MLP 4-16-8-2 (tanh, entradas como proporciones por acceso, salida softmax × 82 s)
+predice los verdes de Webster con **MAE 0.13 s / RMSE 0.20 s**, 60 % menos RMSE que el mejor modelo base (regresión lineal con proporciones).
+El modelo entrenado está en `models/int02_final/`. Es un prototipo académico: no debe usarse para controlar semáforos reales.

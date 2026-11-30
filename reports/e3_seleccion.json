@@ -1,0 +1,47 @@
+{
+  "modelo": "Ensamble ×5 · MLP 4-16-8-2 (tanh [prop_acc]) + aumento σ=0.30",
+  "ensamble": true,
+  "semillas": [
+    2035,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cfg": {
+    "ocultas": [
+      16,
+      8
+    ],
+    "activacion": "tanh",
+    "entrada": "prop_acc",
+    "epocas": 1500,
+    "paciencia": 50,
+    "l2": 0.0,
+    "dropout": 0.0,
+    "reduce_lr": false,
+    "lr": 0.001
+  },
+  "aumento_sigma_mov": 0.3,
+  "base_comparacion": "Base 3 · regresión lineal [prop_acc] + aumento σ=0.30",
+  "base_entrada": "prop_acc",
+  "base_aumento_sigma_mov": 0.3,
+  "cv": {
+    "MAE amp": 0.1391,
+    "RMSE amp": 0.1796,
+    "RMSE peor pliegue": 0.1895,
+    "σ RMSE entre semillas": 0.0,
+    "MAE real": 0.1314,
+    "RMSE real": 0.1383,
+    "% cumple": 100.0
+  },
+  "cv_base": {
+    "MAE amp": 0.3539,
+    "RMSE amp": 0.4633,
+    "RMSE peor pliegue": 0.4821,
+    "σ RMSE entre semillas": 0.0,
+    "MAE real": 0.301,
+    "RMSE real": 0.3547,
+    "% cumple": 100.0
+  }
+}

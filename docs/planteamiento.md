@@ -112,3 +112,10 @@ Pérdida: MSE sobre los verdes (s). Optimizador: Adam. Early stopping con valida
 MAE 0.89 s / RMSE 1.43 s. La MLP es mejor entrenando con mediodía (0.50 s) y peor e inestable entrenando con mañana
 (1.29 ± 0.67 s): ajusta bien dentro del periodo pero extrapola mal a mezclas de tráfico que no vio. Hoy ganaría la lineal;
 el E3 ataca la generalización (entradas por proporciones, regularización, aumento más amplio, ensambles).
+
+**E3 (validación cruzada, test sin tocar):** las entradas como proporciones por acceso bajan el RMSE de la lineal de 1.30 a 0.48 s.
+En la MLP, `tanh` en lugar de ReLU estabiliza la red (0.56 → 0.26 s), el aumento σ = 0.30 mejora el peor pliegue y el ensamble de 5 semillas llega a 0.18 s.
+Regularización (L2, dropout) y reducción de lr no ayudaron. K-means (k = 2) separa un patrón "SO dominante" (mañana) de uno "ejes equilibrados" (mediodía).
+
+**E4 (prueba final, tarde):** ensamble MAE 0.13 s / RMSE 0.20 s contra 0.41 / 0.50 s del mejor modelo base (−60 % RMSE); 8 de 9 ventanas reales mejor.
+Restricciones al 100 % en la prueba; en escenarios extremos el verde mínimo requiere posprocesamiento (la red sola cumple 37 %).

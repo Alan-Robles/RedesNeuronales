@@ -19,3 +19,16 @@ docs/             Planteamiento y decisiones
 ## Entorno
 
 Python 3, NumPy, Pandas, Matplotlib, scikit-learn, TensorFlow/Keras. Los notebooks deben correr en Google Colab.
+
+Entorno local (TensorFlow no carga con el Python del sistema en macOS; usar Python 3.12):
+
+```bash
+python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt ipykernel
+```
+
+## Entregables
+
+| | Notebook | Contenido |
+|---|---|---|
+| E1 | `notebooks/E1_definicion_y_dataset.ipynb` | Escenario, validación de datos, etiquetas Webster, aumento, partición |
+| E2 | `notebooks/E2_modelo_base_y_mlp.ipynb` | Modelos base, primera MLP, validación cruzada por periodo |

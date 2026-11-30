@@ -105,3 +105,10 @@ Pérdida: MSE sobre los verdes (s). Optimizador: Adam. Early stopping con valida
 | E2 | Modelos base y primera MLP |
 | E3 | Experimentos (arquitecturas, lr, regularización), agrupamiento, Conv1D/LSTM opcional |
 | E4 | Notebook final, restricciones, demo con periodo no visto, presentación |
+
+## 10. Bitácora de resultados
+
+**E2 (validación cruzada por periodo, test sin tocar):** regresión lineal MAE 0.90 s / RMSE 1.30 s; primera MLP 12-16-8-2
+MAE 0.89 s / RMSE 1.43 s. La MLP es mejor entrenando con mediodía (0.50 s) y peor e inestable entrenando con mañana
+(1.29 ± 0.67 s): ajusta bien dentro del periodo pero extrapola mal a mezclas de tráfico que no vio. Hoy ganaría la lineal;
+el E3 ataca la generalización (entradas por proporciones, regularización, aumento más amplio, ensambles).

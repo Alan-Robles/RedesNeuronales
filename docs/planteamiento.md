@@ -44,6 +44,11 @@ el método de Webster, un procedimiento estándar de ingeniería de tránsito:
 6. **Verde efectivo**: `g_i = (C − L) · y_i / Y`; split `= g_i / C`.
 7. **Restricciones**: `g_i ≥ g_min` (p. ej. 10 s); `Σ g_i + L = C`.
 
+> Resultado del E1: con ciclo fijo y el mismo número de carriles en todos los accesos, los verdes **no dependen**
+> de los carriles ni de `s` (se cancelan en `y_i / Y`). Sólo cambian si los accesos tienen distinto número de carriles
+> o hay fases protegidas. El ciclo óptimo `C0` sí depende de esos supuestos (con 2 carriles queda siempre en 60 s),
+> por eso no se usa como etiqueta por ahora.
+
 > Limitación declarada: la red aprende a **imitar a Webster**. El valor del proyecto es mostrar que
 > lo aprende desde los datos (sin conocer la fórmula), cuantificar el error y compararlo con modelos base.
 > Si SEMEX entrega los tiempos programados reales, se usan para validar.
@@ -51,7 +56,7 @@ el método de Webster, un procedimiento estándar de ingeniería de tránsito:
 ## 4. Unidad de registro y dataset
 
 - **Registro** = ventana móvil de 1 h que avanza cada 15 min → 9 ventanas por periodo, 27 en total.
-- **Entradas (X)**: volumen equivalente por movimiento o por fase (veh-eq/h), periodo del día (one-hot), FHMD opcional.
+- **Entradas (X)**: flujo equivalente de los 12 movimientos (veh-eq/h). El periodo NO es entrada: la tarde (test) nunca aparece en train.
 - **Salidas (Y)**: split (o verde en segundos) por fase.
 - 27 registros reales son muy pocos → **aumento de datos**: perturbar los volúmenes de cada ventana
   (ruido multiplicativo o Poisson), recalcular la etiqueta con Webster. Los registros reales se guardan
@@ -60,7 +65,8 @@ el método de Webster, un procedimiento estándar de ingeniería de tránsito:
 ## 5. Partición (respeta el tiempo)
 
 - Principal: **entrenar con mañana + mediodía, probar con tarde** (el periodo no visto de la demo).
-- Complemento: dejar fuera un periodo a la vez (3 pliegues).
+- Selección de modelos: validación cruzada dentro de train dejando fuera un periodo (mañana ↔ mediodía, 2 pliegues).
+  No se mezclan ventanas al azar porque las de un mismo periodo se traslapan 45 min.
 - Los aumentos derivados de una ventana van **en el mismo conjunto que su ventana original** (sin fuga de información).
 - Min-Max ajustado sólo con entrenamiento (igual que en la Tarea 1).
 

@@ -1,0 +1,41 @@
+{
+  "n_prueba": 1809,
+  "n_ventanas": 9,
+  "R2_red": 0.9983661234948278,
+  "pearson_r_red": 0.9992603875330645,
+  "RMSE_red": 0.2000331262133977,
+  "IC95_RMSE_red": [
+    0.14299501954044794,
+    0.2492858726761501
+  ],
+  "RMSE_base": 0.49684360449123627,
+  "IC95_RMSE_base": [
+    0.4068545364644118,
+    0.5717288109076086
+  ],
+  "sesgo_red_s": -0.04698073458526595,
+  "sesgo_red_p_9ventanas": 0.0704317364850094,
+  "sesgo_base_s": -0.25983705581219996,
+  "sesgo_base_p_9ventanas": 0.030149464085342154,
+  "shapiro_p_residuos_red": 2.5155479157702867e-22,
+  "error_max_red": 1.082150897216799,
+  "p95_abs_red": 0.4548155895996083,
+  "p95_abs_base": 0.9368638113672613,
+  "reduccion_demora_vs_fijo_%": 1.5787611282888525,
+  "IC95_reduccion_demora_vs_fijo_%": [
+    0.9778124469083471,
+    2.1045563347870164
+  ],
+  "wilcoxon_p_demora_vs_fijo": 4.580221387253742e-255,
+  "% escenarios demora red < fijo": 87.61746821448314,
+  "reduccion_demora_vs_igual_%": 13.859296796222687,
+  "hora_pico_17_30": {
+    "veh_eq_h": 2089.0,
+    "horas_de_demora_por_hora": {
+      "Plan fijo": 7.826024901374657,
+      "Reparto igual": 9.712898925523314,
+      "Red neuronal": 7.6468503539576105
+    }
+  },
+  "brecha_red_vs_webster_demora_%": -0.015706285451222435
+}

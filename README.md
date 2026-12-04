@@ -9,7 +9,7 @@ Las etiquetas de referencia se construyen con el método de Webster a partir de 
 - Valeria González (A00842141)
 - Andrea Mestizo (A01735773)
 - Isaac Montaño (A00841681)
-- Alan Alejandro Robles Gracia (A00841816)
+- Alan Robles (A00841816)
 
 ## Entrega final
 
